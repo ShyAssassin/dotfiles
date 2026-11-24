@@ -22,7 +22,7 @@
     devnotify.url = "github:ShyAssassin/devnotify";
 
     hyprland = {
-      url = "github:hyprwm/Hyprland?tag=v0.57.2";
+      url = "github:hyprwm/Hyprland/v0.57.2";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
   };
@@ -62,16 +62,6 @@
       };
     });
 
-    darwinConfigurations = {
-      senko = nix-darwin.lib.darwinSystem {
-        system = "aarch64-darwin";
-        specialArgs = {inherit inputs outputs;};
-        modules = [
-          ./nixos/hosts/senko.nix
-        ];
-      };
-    };
-
     nixosConfigurations = {
       miyabi = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -91,7 +81,6 @@
           ./nixos/modules-old/grub.nix
           ./nixos/modules-old/spotify.nix
           ./nixos/modules-old/storage.nix
-          # ./nixos/modules-old/syncthing.nix
           ./nixos/modules-old/virtualization.nix
         ];
       };
@@ -105,7 +94,6 @@
           ./nixos/workspace/dev.nix
           ./nixos/modules-old/grub.nix
           ./nixos/modules-old/storage.nix
-          ./nixos/modules-old/syncthing.nix
 
           ./nixos/hosts/yukime/yukime.nix
           ./nixos/hosts/yukime/yukime-hw.nix
@@ -133,6 +121,16 @@
           ./nixos/hosts/satsuki/satsuki-hw.nix
 
           ./nixos/hosts/satsuki/services/syncthing.nix
+        ];
+      };
+    };
+
+    darwinConfigurations = {
+      senko = nix-darwin.lib.darwinSystem {
+        system = "aarch64-darwin";
+        specialArgs = {inherit inputs outputs;};
+        modules = [
+          ./nixos/hosts/senko.nix
         ];
       };
     };
