@@ -1,9 +1,10 @@
 {inputs, ...}: {
-  additions = final: prev:
+  additions = (final: prev:
     import ./packages {
       pkgs = prev;
       inherit inputs;
-    };
+    }
+  );
 
   unstable-packages = final: _prev: {
     unstable = import inputs.nixpkgs-unstable {
@@ -12,6 +13,13 @@
       inherit (final) overlays;
       config.allowUnfree = true;
     };
+  };
+
+  input-packages = final: _prev: {
+    inputs = final.lib.mergeAttrsList (map
+      (input: input.packages.${final.stdenv.hostPlatform.system})
+      (with inputs; [ hyprland devnotify sable ])
+    );
   };
 
   # https://nixos.wiki/wiki/Overlays
@@ -37,11 +45,6 @@
       nativeBuildInputs = (old.nativeBuildInputs or []) ++ [
         final.makeWrapper
       ];
-
-      postPatch = (old.postPatch or "") + ''
-      substituteInPlace dash-frontend/src/util/pactl_wrapper.rs \
-        --replace-fail '"pactl"' '"${final.lib.getExe' final.pulseaudio "pactl"}"'
-      '';
 
       postInstall = (old.postInstall or "") + ''
         wrapProgram $out/bin/wayvr \

@@ -13,8 +13,8 @@
     dev.enable = true;
     man = {
       enable = true;
+      cache.enable = true;
       mandoc.enable = true;
-      generateCaches = true;
       man-db.enable = false;
     };
   };
@@ -34,10 +34,10 @@
 
   environment.systemPackages = with pkgs; [
     renderdoc
+    perf samply
     git gh lazygit
     gdb lldb tracy nixd
     bat bat-extras.batman
-    config.boot.kernelPackages.perf
     unstable.vscode imhex zellij helix
     linux-manual man-pages man-pages-posix
   ];

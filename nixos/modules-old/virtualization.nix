@@ -3,7 +3,6 @@
     libvirtd = {
       enable = true;
       qemu = {
-        # ovmf.enable = true;
         swtpm.enable = true;
       };
     };
@@ -11,6 +10,7 @@
   };
 
   programs.virt-manager.enable = true;
-
-  virtualisation.libvirtd.hooks.qemu."win11" = ./win11.sh;
+  # virtualisation.libvirtd.hooks.qemu."win11" = ./win11.sh;
+  # To fix "Unable to find 'efi' firmware" after updating between NixOS versions
+  systemd.tmpfiles.rules = [ "L+ /var/lib/qemu/firmware - - - - ${pkgs.qemu}/share/qemu/firmware" ];
 }

@@ -60,9 +60,9 @@ in {
     wl-clipboard vicinae
     waybar dunst alacritty nautilus
     grim slurp devnotify ffmpegthumbnailer
-    killall xorg.xrandr libnotify playerctl pwvucontrol
-    gnome-themes-extra adwaita-icon-theme phinger-cursors
+    killall xrandr libnotify playerctl pwvucontrol
     hyprpaper hypridle hyprlock hyprpicker hyprpolkitagent
     kdePackages.breeze kdePackages.breeze-icons kdePackages.qt6ct
+    gnome-themes-extra tokyonight-gtk-theme adwaita-icon-theme phinger-cursors
   ];
 }
