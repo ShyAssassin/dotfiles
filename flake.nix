@@ -20,11 +20,11 @@
     # Random Applications
     devnotify.inputs.nixpkgs.follows = "nixpkgs";
     devnotify.url = "github:ShyAssassin/devnotify";
+    sable.inputs.nixpkgs.follows = "nixpkgs-unstable";
+    sable.url = "github:SableClient/sable-next/v26.11.6";
 
-    hyprland = {
-      url = "github:hyprwm/Hyprland/v0.57.2";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
+    hyprland.url = "github:hyprwm/Hyprland/v0.57.2";
+    hyprland.inputs.nixpkgs.follows = "nixpkgs-unstable";
   };
 
   outputs = {self, nixpkgs, nixpkgs-unstable, nixpkgs-darwin,
@@ -42,7 +42,9 @@
     overlays = import ./nixos/overlay.nix {inherit inputs;};
     packages = forAllSystems (system: import ./nixos/packages {
       inherit inputs outputs; pkgs = nixpkgs.legacyPackages.${system};
-    });
+    }) // { aarch64-darwin = import ./nixos/packages { # Dont ask me why :)
+      inherit inputs outputs; pkgs = nixpkgs-darwin.legacyPackages.aarch64-darwin;
+    };};
 
     devShells = forAllSystems (system: let
       pkgs = nixpkgs.legacyPackages.${system};
