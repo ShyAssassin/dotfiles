@@ -8,14 +8,12 @@
     nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
 
     # Modules
-    spicetify.url = "github:Gerg-L/spicetify-nix";
     nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.05";
     home-manager.url = "github:nix-community/home-manager/release-26.05";
 
     # Module Follows
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
-    spicetify.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
     # Random Applications
     devnotify.inputs.nixpkgs.follows = "nixpkgs";
@@ -28,7 +26,7 @@
   };
 
   outputs = {self, nixpkgs, nixpkgs-unstable, nixpkgs-darwin,
-            nix-darwin, home-manager, spicetify, hyprland, devnotify, ...
+            nix-darwin, home-manager, hyprland, devnotify, ...
   }@inputs: let
     inherit (self) outputs;
     systems = [
@@ -81,7 +79,6 @@
           ./nixos/workspace/streaming.nix
 
           ./nixos/modules-old/grub.nix
-          ./nixos/modules-old/spotify.nix
           ./nixos/modules-old/storage.nix
           ./nixos/modules-old/virtualization.nix
         ];
