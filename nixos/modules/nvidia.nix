@@ -13,7 +13,7 @@ in {
       description = "Enable CUDA support (increases build times)";
     };
     enableCudaCache = mkOption {
-      default = false;
+      default = true;
       type = types.bool;
       description = "Enable cuda binary cache (Sometimes very slow downloads)";
     };
