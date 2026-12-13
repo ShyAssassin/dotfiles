@@ -5,7 +5,7 @@
     auto-optimise-store = true;
     nix-path = config.nix.nixPath;
     trusted-users = [ "root" "assassin" ];
-    experimental-features = "nix-command flakes";
+    experimental-features = ["nix-command" "flakes"];
   };
 
   nix.gc = {
@@ -23,6 +23,7 @@
     (filterAttrs (_: v: v != null) outputs.nixosModules)
   );
 
+  boot.tmp.cleanOnBoot = mkForce true;
   nixpkgs.config.allowUnfree = mkDefault true;
   nixpkgs.overlays = (attrValues outputs.overlays or []) ++ [
     (final: _prev: import ./overlay.nix { inherit final inputs; })

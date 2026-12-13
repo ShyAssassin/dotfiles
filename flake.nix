@@ -3,13 +3,13 @@
 
   inputs = {
     # Nixpkgs
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
 
     # Modules
-    nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.05";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.11";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
 
     # Module Follows
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
@@ -19,7 +19,7 @@
     devnotify.inputs.nixpkgs.follows = "nixpkgs";
     devnotify.url = "github:ShyAssassin/devnotify";
     sable.inputs.nixpkgs.follows = "nixpkgs-unstable";
-    sable.url = "github:SableClient/sable-next/v26.11.6";
+    sable.url = "github:SableClient/sable-next/v26.12.3";
 
     hyprland.url = "github:hyprwm/Hyprland/v0.57.2";
     hyprland.inputs.nixpkgs.follows = "nixpkgs-unstable";

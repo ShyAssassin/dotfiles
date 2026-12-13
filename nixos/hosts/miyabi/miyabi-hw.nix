@@ -47,10 +47,10 @@
             sha256 = "sha256-9lYaXPvzuxbMD07MBf3mCcVmj4T04eTcbih5li5/7Kg=";
             url = "https://raw.githubusercontent.com/triple-groove/nvidia-bsb-dsc-fix/main/0001-fix-dsc-correct-RC-parameter-tables-to-match-VESA-DS.patch";
           })
-          (builtins.fetchurl {
-            sha256 = "sha256-LbqyuQzQ8EZ7nhhiiWTS6UrWvuKXvSXVHHB0S0G44qM=";
-            url = "https://raw.githubusercontent.com/triple-groove/nvidia-bsb-dsc-fix/main/0002-fix-dsc-use-bits_per_component-for-flatnessDetThresh.patch";
-          })
+          # (builtins.fetchurl {
+          #   sha256 = "sha256-LbqyuQzQ8EZ7nhhiiWTS6UrWvuKXvSXVHHB0S0G44qM=";
+          #   url = "https://raw.githubusercontent.com/triple-groove/nvidia-bsb-dsc-fix/main/0002-fix-dsc-use-bits_per_component-for-flatnessDetThresh.patch";
+          # })
           (builtins.fetchurl {
             sha256 = "sha256-F7Wp09FL2qwMs7BDIvPguegZDI3N+Avx23JRX12sCWA=";
             url = "https://raw.githubusercontent.com/triple-groove/nvidia-bsb-dsc-fix/main/0003-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch";
