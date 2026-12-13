@@ -33,12 +33,11 @@
       removeWarningPopup = true;
     });
 
-    # Dont recompile firefox just for their shitty AI
-    firefox-unwrapped = (prev.firefox-unwrapped.override {
-      onnxruntime = prev.onnxruntime.override {
-        cudaSupport = false;
-      };
-    });
+    # Dont recompile just for AI bulshit
+    firefox-unwrapped = (import inputs.nixpkgs {
+      system = final.stdenv.hostPlatform.system;
+      config = final.config // { cudaSupport = false; };
+    }).firefox-unwrapped;
 
     # Make WayVR work with SteamVR (—ᴗ—)
     wayvr = prev.wayvr.overrideAttrs (old: {
