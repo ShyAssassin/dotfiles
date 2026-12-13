@@ -8,6 +8,7 @@ in {
   ];
 
   i18n.inputMethod = {
+    ibus.waylandFrontend = true;
     enable = true; type = "ibus";
     ibus.engines = with pkgs.ibus-engines; [
       mozc

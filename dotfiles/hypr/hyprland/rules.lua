@@ -62,15 +62,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    float = true,
-    no_anim = true,
-    no_focus = true,
-    no_shadow = true,
-    name = "ibus-candidate-window",
-    match = { class = "(?i)^(ibus-ui-gtk3)$" },
-})
-
-hl.window_rule({
     name = "yubico",
     pin = true,
     float = true,

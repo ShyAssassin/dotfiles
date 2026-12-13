@@ -1,7 +1,7 @@
+hl.env("QT_IM_MODULE", "ibus")
 hl.env("XMODIFIERS", "@im=ibus")
-hl.env("QT_IM_MODULE", "wayland,ibus")
-hl.env("SDL_IM_MODULE", "wayland,ibus")
-hl.env("GTK_IM_MODULE", "wayland,ibus,xim")
+hl.env("GTK_IM_MODULE", "wayland")
+hl.env("QT_IM_MODULES", "wayland;ibus")
 
 -- needed for nvidia
 hl.env("GBM_BACKEND", "nvidia-drm")
